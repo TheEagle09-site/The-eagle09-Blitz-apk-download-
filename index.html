@@ -222,7 +222,7 @@ button:active{
             </div>
 
             <div class="key" id="keyText">
-                BLZ-9L2FR6-THZI5C
+                BLZ-HY4DBG-DRTN46
             </div>
 
             <div class="valid">
@@ -252,10 +252,10 @@ button:active{
 <script>
 
 const APK_RELEASE_URL =
-"https://github.com/TheEagle09-site/The-eagle09-Blitz-apk-download-/releases/download/V2.0.1/TheEagle.Carrom-Pool-19.5.1-new_.apk";
+"https://github.com/TheEagle09-site/The-eagle09-Blitz-apk-download-/releases/download/V2.0.1/Blitz.carrom-19.7.0_New.apk";
 
 const UNLOCK_KEY =
-"BLZ-9L2FR6-THZI5C";
+"BLZ-HY4DBG-DRTN46";
 
 function downloadAPK(){
     window.location.href = APK_RELEASE_URL;
@@ -285,22 +285,31 @@ function copyKey(){
     if(navigator.clipboard && window.isSecureContext){
 
         navigator.clipboard.writeText(UNLOCK_KEY)
-        .then(showCopied);
+        .then(showCopied)
+        .catch(function(){
+            fallbackCopy();
+        });
 
     }else{
+        fallbackCopy();
+    }
+
+    function fallbackCopy(){
 
         const temp = document.createElement("textarea");
 
         temp.value = UNLOCK_KEY;
         document.body.appendChild(temp);
         temp.select();
-        document.execCommand("copy");
+
+        const success = document.execCommand("copy");
+
         document.body.removeChild(temp);
 
-        showCopied();
-
+        if(success){
+            showCopied();
+        }
     }
-
 }
 
 </script>
